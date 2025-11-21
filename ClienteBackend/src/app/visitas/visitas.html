@@ -1,0 +1,28 @@
+<section class="visitas">
+	<h2>Visitas</h2>
+
+	<div *ngIf="loading">Cargando visitas...</div>
+
+	<div *ngIf="!loading && data.length; else empty">
+		<ul>
+			<li *ngFor="let item of data">
+				<div class="visita-item">
+					<div><strong>Nombre:</strong> {{ item.nombre }}</div>
+					<div><strong>RUT:</strong> {{ item.rut }}</div>
+					<div><strong>Motivo:</strong> {{ item.motivo }}</div>
+					<div><strong>Entrada:</strong> {{ item.hora_entrada | date:'short' }}</div>
+					<div *ngIf="item.hora_salida"><strong>Salida:</strong> {{ item.hora_salida | date:'short' }}</div>
+				</div>
+			</li>
+		</ul>
+	</div>
+
+	<ng-template #empty>
+		<div *ngIf="error; else noData">
+			<p class="error">{{ error }}</p>
+		</div>
+		<ng-template #noData>
+			<p>No hay visitas cargadas.</p>
+		</ng-template>
+	</ng-template>
+</section>
